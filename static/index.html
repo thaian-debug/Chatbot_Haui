@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trợ lý hỏi đáp thông tin Đại học Công nghiệp Hà Nội dựa trên nguồn chính thức.">
+  <meta name="theme-color" content="#11273b">
+  <title>Hỏi HaUI | Trợ lý thông tin</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-brand" viewBox="0 0 24 24"><path d="M2.5 8.5 12 4l9.5 4.5L12 13zM6 10.5v5c3.5 2.8 8.5 2.8 12 0v-5M21.5 9v5.5M8 20h8"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-books" viewBox="0 0 24 24"><path d="M4 5h4v14H4zM8 5h4v14H8zM13 6.5l3.5-1 4 12.5-3.5 1z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5 14.5 9.5 21.5 12 14.5 14.5 12 21.5 9.5 14.5 2.5 12 9.5 9.5z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m3 4 18 8-18 8 3.5-8L3 4zM6.5 12H21"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-8 8M19 13v6H5V5h6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M16 5a3 3 0 0 1 0 6m1 2a5 5 0 0 1 4 5v2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.5-3.2a7.5 7.5 0 1 1 13.5-4.3Z"/><path d="M9 11.5h.01m3.5 0h.01m3.5 0h.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5m0 3.2h.01"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng">
+      <a class="brand" href="/" aria-label="Hỏi HaUI, trang chính">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-brand"/></svg></span>
+        <span><strong>Hỏi HaUI</strong><span class="brand-caption">Trợ lý thông tin</span></span>
+      </a>
+
+      <button class="new-chat" id="new-chat" type="button" aria-label="Cuộc trò chuyện mới" title="Cuộc trò chuyện mới">
+        <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Cuộc trò chuyện mới</span>
+      </button>
+
+      <nav class="sidebar-nav" aria-label="Công cụ hỗ trợ">
+        <button id="open-library" type="button" aria-label="Kho nguồn" aria-haspopup="dialog" aria-controls="source-library" title="Kho nguồn">
+          <svg class="icon" aria-hidden="true"><use href="#i-books"/></svg><span>Kho nguồn</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="collection" id="collection" hidden>
+          <span class="collection-icon"><svg class="icon" aria-hidden="true"><use href="#i-books"/></svg></span>
+          <div><strong>Kho tri thức HaUI</strong><small id="collection-detail"></small></div>
+        </div>
+        <span class="project-caption">Đề tài nghiên cứu khoa học<br>Đại học Công nghiệp Hà Nội</span>
+      </div>
+    </aside>
+
+    <main class="workspace" id="workspace">
+      <header class="workspace-header">
+        <div>
+          <h1>Trợ lý thông tin HaUI</h1>
+          <div class="workspace-subtitle">Đại học Công nghiệp Hà Nội</div>
+        </div>
+        <span class="connection" id="connection" data-state="pending"><span class="connection-dot"></span><span id="connection-label">Đang kết nối</span></span>
+      </header>
+
+      <div class="chat-scroll" id="chat-scroll">
+        <div class="chat-content">
+          <section id="welcome" class="welcome" aria-labelledby="welcome-heading">
+            <div class="welcome-hero">
+              <div class="hero-decoration" aria-hidden="true"><div class="hero-orbit"></div><div class="hero-symbol"><svg class="icon"><use href="#i-brand"/></svg></div></div>
+              <div class="hero-content">
+                <span class="hero-kicker"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg> Trợ lý hỏi đáp</span>
+                <h2 id="welcome-heading">Bạn muốn biết gì<br class="hero-break"> về HaUI?</h2>
+                <p>Tra cứu tuyển sinh, ngành học và dịch vụ sinh viên. Mở nguồn trích dẫn để đối chiếu thông tin.</p>
+              </div>
+            </div>
+            <div class="examples">
+              <h3>Gợi ý câu hỏi</h3>
+              <div class="example-grid" id="example-grid"></div>
+            </div>
+          </section>
+
+          <section class="conversation" id="conversation" aria-label="Nội dung cuộc trò chuyện" role="log" aria-live="polite" aria-relevant="additions" hidden></section>
+        </div>
+      </div>
+
+      <div class="composer-area">
+        <div class="composer-inner">
+          <form id="chat-form" class="composer">
+            <label for="message" class="sr-only">Câu hỏi về Đại học Công nghiệp Hà Nội</label>
+            <textarea id="message" name="message" rows="1" maxlength="1000" placeholder="Nhập câu hỏi về HaUI…" aria-describedby="composer-hint" required></textarea>
+            <button id="send-message" class="send-message" type="submit" aria-label="Gửi câu hỏi" title="Gửi câu hỏi" disabled><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button>
+          </form>
+          <div class="composer-caption" id="composer-hint"><span>Enter gửi câu hỏi <span aria-hidden="true">·</span> Shift + Enter xuống dòng</span><span id="character-count" hidden></span></div>
+        </div>
+      </div>
+    </main>
+
+    <dialog class="source-library" id="source-library" aria-labelledby="library-title">
+      <header class="library-header">
+        <span class="library-mark"><svg class="icon" aria-hidden="true"><use href="#i-books"/></svg></span>
+        <div><h2 id="library-title">Kho nguồn</h2><p>Tài liệu tham chiếu của HaUI</p></div>
+        <button id="close-library" type="button" class="icon-button close-library" aria-label="Đóng kho nguồn" title="Đóng kho nguồn" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="library-content" id="library-content"></div>
+    </dialog>
+  </div>
+</body>
+</html>
