@@ -29,10 +29,10 @@ flowchart TD
 | --- | --- |
 | `main.py` | Chạy HTTP trên loopback, phục vụ giao diện và API, kiểm tra dữ liệu gửi lên. |
 | `haui_chatbot/agent.py` | Nhận diện nhóm ý định, chuyển truy vấn cho tác tử phụ trách, lọc theo phạm vi, xử lý thiếu nguồn và câu hỏi tiếp nối. |
-| `haui_chatbot/retrieval.py` | Chuẩn hóa Unicode tiếng Việt, mở rộng một số viết tắt, xếp hạng theo từ, cụm từ và cosine trên vector TF-IDF ký tự. |
-| `haui_chatbot/generation.py` | Gửi ngữ cảnh đã chọn tới LLM nếu được bật, kiểm tra cấu trúc, số liệu và mức khớp từ trước khi gắn nguồn. |
-| `static/` | Giao diện hỏi đáp, lịch sử phiên, trích dẫn và danh mục nguồn. |
-| `evaluate.py` | Đo trạng thái trả lời, nguồn kỳ vọng và thời gian xử lý trên tập ca kiểm định đi kèm. |
+| `haui_chatbot/retrieval.py` | Chuẩn hóa Unicode tiếng Việt, mở rộng viết tắt, xếp hạng `lexical` (TF-IDF + luật), `embedding` (Gemini Embeddings) hoặc `hybrid` kèm fallback an toàn về `lexical`. |
+| `haui_chatbot/generation.py` | Gửi ngữ cảnh đã chọn cùng `SYSTEM_PROMPT` tới LLM nếu được bật, kiểm tra cấu trúc, số liệu và mức khớp từ trước khi gắn nguồn. |
+| `static/` | Giao diện web, lịch sử phiên, trích dẫn và danh mục nguồn. |
+| `evaluate.py` & `evaluate_heldout.py` | Đo trạng thái trả lời, nguồn kỳ vọng và thời gian xử lý trên bộ 101 ca (`evaluate.py`), kiểm định độc lập (`evaluate_heldout.py`) và 16 bài kiểm thử trong `tests/`. |
 
 ## Định tuyến và truy xuất
 
@@ -55,7 +55,7 @@ flowchart TD
 | Phương thức | Đường dẫn | Kết quả |
 | --- | --- | --- |
 | GET | `/api/health` | Trạng thái tiến trình. |
-| GET | `/api/meta` | Thống kê kho tri thức, chế độ mô hình, gợi ý câu hỏi. |
+| GET | `/api/meta` | Thống kê kho tri thức (256 mục, 144 nguồn), chế độ mô hình, `retrieval_mode` / `retrieval_fallback`, gợi ý câu hỏi. |
 | GET | `/api/sources` | Danh mục nguồn chính thức. |
 | POST | `/api/chat` | Câu trả lời, trạng thái, nguồn và thông tin chẩn đoán về tác tử, truy vấn đã chuẩn hóa và các bước xử lý. |
 

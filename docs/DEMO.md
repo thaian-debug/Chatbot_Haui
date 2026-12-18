@@ -11,6 +11,6 @@ Chạy `python main.py --offline` rồi mở trình duyệt tại địa chỉ t
 | Điểm chuẩn CNTT năm 2099? | Tác tử kiểm tra năm và phản hồi thiếu nguồn. |
 | Mã ngành? | Tác tử yêu cầu người hỏi xác định tên ngành. |
 
-Mở **Kho nguồn** để minh họa cách đối chiếu thông tin, rồi chạy `python evaluate.py` để trình bày kết quả tại máy.
+Mở **Kho nguồn** để minh họa cách đối chiếu thông tin (**252 mục từ 143 nguồn chính thức**), rồi chạy `python evaluate.py` (**101/101 truy vấn**) để trình bày kết quả tại máy.
 
 Kết quả kiểm định đi kèm đo truy vấn giả lập trên phiên bản này. Chương 3 của báo cáo mô tả một thí nghiệm AutoRAG với 400 câu hỏi và các số liệu BLEU/ROUGE riêng. Ghi đúng phạm vi của từng thí nghiệm khi trình bày.

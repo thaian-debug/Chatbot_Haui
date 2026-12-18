@@ -1,107 +1,379 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Trợ lý hỏi đáp thông tin Đại học Công nghiệp Hà Nội dựa trên nguồn chính thức.">
-  <meta name="theme-color" content="#11273b">
-  <title>Hỏi HaUI | Trợ lý thông tin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="HaUI AI — Trợ lý hỏi đáp thông tin Đại học Công nghiệp Hà Nội dựa trên nguồn chính thức.">
+  <meta name="theme-color" content="#0b0d14">
+  <title>HaUI AI | Trợ lý thông tin thông minh</title>
   <link rel="stylesheet" href="/static/styles.css">
   <script src="/static/app.js" defer></script>
 </head>
 <body>
+  <!-- Unified crisp SVG icon library (24x24, stroke-based, zero emojis) -->
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="i-brand" viewBox="0 0 24 24"><path d="M2.5 8.5 12 4l9.5 4.5L12 13zM6 10.5v5c3.5 2.8 8.5 2.8 12 0v-5M21.5 9v5.5M8 20h8"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="i-books" viewBox="0 0 24 24"><path d="M4 5h4v14H4zM8 5h4v14H8zM13 6.5l3.5-1 4 12.5-3.5 1z"/></symbol>
-    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5 14.5 9.5 21.5 12 14.5 14.5 12 21.5 9.5 14.5 2.5 12 9.5 9.5z"/></symbol>
-    <symbol id="i-send" viewBox="0 0 24 24"><path d="m3 4 18 8-18 8 3.5-8L3 4zM6.5 12H21"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
-    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></symbol>
-    <symbol id="i-link" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-8 8M19 13v6H5V5h6"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-    <symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol>
-    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M16 5a3 3 0 0 1 0 6m1 2a5 5 0 0 1 4 5v2"/></symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.5-3.2a7.5 7.5 0 1 1 13.5-4.3Z"/><path d="M9 11.5h.01m3.5 0h.01m3.5 0h.01"/></symbol>
-    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5m0 3.2h.01"/></symbol>
+    <symbol id="i-brand" viewBox="0 0 24 24">
+      <path d="M12 3 2.5 7.5 12 12l9.5-4.5L12 3Z"/>
+      <path d="M6 10.2v5.1c3.4 2.6 8.6 2.6 12 0v-5.1"/>
+      <path d="M21 8.5v5.5"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="M12 2.5 14.4 9.6 21.5 12 14.4 14.4 12 21.5 9.6 14.4 2.5 12 9.6 9.6Z"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="m20 20-3.8-3.8"/>
+    </symbol>
+    <symbol id="i-sidebar" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+      <path d="M9 4v16"/>
+    </symbol>
+    <symbol id="i-books" viewBox="0 0 24 24">
+      <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H8v16H5.5A1.5 1.5 0 0 1 4 18.5Z"/>
+      <path d="M8 4h4v16H8Z"/>
+      <path d="m13.2 5.2 3.8-1 3.8 14.6-3.8 1Z"/>
+    </symbol>
+    <symbol id="i-send" viewBox="0 0 24 24">
+      <path d="M12 19V5"/>
+      <path d="m6 11 6-6 6 6"/>
+    </symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24">
+      <rect x="6.5" y="6.5" width="11" height="11" rx="2"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M19 10c0 5-7 10.5-7 10.5S5 15 5 10a7 7 0 1 1 14 0Z"/>
+      <circle cx="12" cy="10" r="2.2"/>
+    </symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24">
+      <path d="M6 3h8l4 4v14H6Z"/>
+      <path d="M14 3v4h4M9 12h6M9 16h6"/>
+    </symbol>
+    <symbol id="i-link" viewBox="0 0 24 24">
+      <path d="M14 5h5v5"/>
+      <path d="m19 5-8.5 8.5"/>
+      <path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>
+    </symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M9 7h8v8"/>
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24">
+      <path d="M12 5v14M6 13l6 6 6-6"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-cash" viewBox="0 0 24 24">
+      <rect x="3" y="6" width="18" height="12" rx="2.5"/>
+      <circle cx="12" cy="12" r="2.5"/>
+      <path d="M6.5 12h.01M17.5 12h.01"/>
+    </symbol>
+    <symbol id="i-people" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3"/>
+      <path d="M3 20v-1.8A4.2 4.2 0 0 1 7.2 14h3.6a4.2 4.2 0 0 1 4.2 4.2V20"/>
+      <path d="M16.5 5.5a2.8 2.8 0 0 1 0 5.4M18 14.3a4.2 4.2 0 0 1 3 4V20"/>
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24">
+      <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.6-3.2A7.5 7.5 0 1 1 20 11.5Z"/>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7.5v5.2m0 3.3h.01"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="11" height="11" rx="2"/>
+      <path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.5 4.5L19 7.5"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <path d="M20 11a8 8 0 1 0-2.1 5.4"/>
+      <path d="M20 5v6h-6"/>
+    </symbol>
+    <symbol id="i-thumb-up" viewBox="0 0 24 24">
+      <path d="M7 11v9H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3Zm0 0 3.6-7.2A1.5 1.5 0 0 1 13.4 4.5L12.5 9h6.2a2 2 0 0 1 2 2.3l-1.1 7a2 2 0 0 1-2 1.7H7"/>
+    </symbol>
+    <symbol id="i-thumb-down" viewBox="0 0 24 24">
+      <path d="M17 13V4h3a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-3Zm0 0-3.6 7.2a1.5 1.5 0 0 1-2.8-.7L11.5 15H5.3a2 2 0 0 1-2-2.3l1.1-7a2 2 0 0 1 2-1.7H17"/>
+    </symbol>
+    <symbol id="i-paperclip" viewBox="0 0 24 24">
+      <path d="m21 11.5-8.8 8.8a5 5 0 0 1-7.1-7.1l9.5-9.5a3.3 3.3 0 0 1 4.7 4.7l-9.2 9.2a1.6 1.6 0 0 1-2.3-2.3l8.1-8.1"/>
+    </symbol>
+    <symbol id="i-image" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+      <circle cx="8.5" cy="9.5" r="1.5"/>
+      <path d="m21 16-5-5-4.5 4.5-2.5-2.5L3 19"/>
+    </symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24">
+      <rect x="9" y="3" width="6" height="11" rx="3"/>
+      <path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7"/>
+    </symbol>
+    <symbol id="i-more" viewBox="0 0 24 24">
+      <circle cx="6" cy="12" r="1.3"/>
+      <circle cx="12" cy="12" r="1.3"/>
+      <circle cx="18" cy="12" r="1.3"/>
+    </symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24">
+      <path d="M12 20h9"/>
+      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16M10 11v6M14 11v6"/>
+      <path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/>
+      <path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/>
+    </symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24">
+      <rect x="6" y="6" width="12" height="12" rx="2"/>
+      <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8.5" r="3.5"/>
+      <path d="M5 20a7 7 0 0 1 14 0"/>
+    </symbol>
   </svg>
 
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar" aria-label="Điều hướng">
-      <a class="brand" href="/" aria-label="Hỏi HaUI, trang chính">
-        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-brand"/></svg></span>
-        <span><strong>Hỏi HaUI</strong><span class="brand-caption">Trợ lý thông tin</span></span>
-      </a>
+  <div class="app-shell" id="app-shell">
+    <!-- Mobile backdrop overlay -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
 
-      <button class="new-chat" id="new-chat" type="button" aria-label="Cuộc trò chuyện mới" title="Cuộc trò chuyện mới">
-        <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Cuộc trò chuyện mới</span>
-      </button>
-
-      <nav class="sidebar-nav" aria-label="Công cụ hỗ trợ">
-        <button id="open-library" type="button" aria-label="Kho nguồn" aria-haspopup="dialog" aria-controls="source-library" title="Kho nguồn">
-          <svg class="icon" aria-hidden="true"><use href="#i-books"/></svg><span>Kho nguồn</span>
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng và lịch sử hội thoại">
+      <div class="sidebar-top">
+        <a class="brand" href="/" aria-label="HaUI AI, trang chính">
+          <span class="brand-mark">
+            <svg class="icon" aria-hidden="true"><use href="#i-brand"/></svg>
+          </span>
+          <span class="brand-text">
+            <strong>HaUI AI</strong>
+            <span class="brand-caption">Trợ lý Đại học</span>
+          </span>
+        </a>
+        <button class="icon-btn sidebar-collapse-btn" id="sidebar-collapse" type="button" aria-label="Thu gọn thanh bên" title="Thu gọn thanh bên (Ctrl+B)">
+          <svg class="icon" aria-hidden="true"><use href="#i-sidebar"/></svg>
         </button>
+      </div>
+
+      <div class="sidebar-actions">
+        <button class="new-chat-btn" id="new-chat" type="button" aria-label="Cuộc trò chuyện mới" title="Cuộc trò chuyện mới">
+          <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+          <span>Cuộc trò chuyện mới</span>
+          <kbd class="kbd-hint" aria-hidden="true">Ctrl+K</kbd>
+        </button>
+
+        <div class="sidebar-search">
+          <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="history-search" type="search" placeholder="Tìm kiếm lịch sử…" aria-label="Tìm kiếm lịch sử trò chuyện" autocomplete="off">
+          <button id="history-search-clear" class="search-clear" type="button" aria-label="Xóa từ khóa tìm kiếm" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="sidebar-history" id="history-list" aria-label="Lịch sử trò chuyện">
+        <!-- Populated dynamically by app.js -->
       </nav>
 
+      <div class="sidebar-tools">
+        <button class="sidebar-tool-btn" id="open-library" type="button" aria-haspopup="dialog" aria-controls="source-library">
+          <span class="tool-icon"><svg class="icon" aria-hidden="true"><use href="#i-books"/></svg></span>
+          <span class="tool-label">Kho nguồn chính thức</span>
+          <span class="tool-badge" id="source-count-badge" hidden></span>
+        </button>
+      </div>
+
       <div class="sidebar-footer">
-        <div class="collection" id="collection" hidden>
-          <span class="collection-icon"><svg class="icon" aria-hidden="true"><use href="#i-books"/></svg></span>
-          <div><strong>Kho tri thức HaUI</strong><small id="collection-detail"></small></div>
+        <div class="account-card">
+          <div class="account-avatar" aria-hidden="true">
+            <svg class="icon"><use href="#i-user"/></svg>
+          </div>
+          <div class="account-info">
+            <strong class="account-name">Sinh viên &amp; Thí sinh</strong>
+            <small class="account-meta" id="collection-detail">Kho tri thức HaUI</small>
+          </div>
+          <button class="icon-btn theme-toggle-btn" id="theme-toggle-sidebar" type="button" aria-label="Chuyển giao diện Sáng / Tối" title="Chuyển giao diện Sáng / Tối">
+            <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+            <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          </button>
         </div>
-        <span class="project-caption">Đề tài nghiên cứu khoa học<br>Đại học Công nghiệp Hà Nội</span>
       </div>
     </aside>
 
+    <!-- MAIN WORKSPACE -->
     <main class="workspace" id="workspace">
-      <header class="workspace-header">
-        <div>
-          <h1>Trợ lý thông tin HaUI</h1>
-          <div class="workspace-subtitle">Đại học Công nghiệp Hà Nội</div>
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn topbar-menu-btn" id="sidebar-expand" type="button" aria-label="Mở thanh bên" title="Mở thanh bên (Ctrl+B)">
+            <svg class="icon" aria-hidden="true"><use href="#i-sidebar"/></svg>
+          </button>
+          <div class="model-pill" id="model-pill" title="Chế độ xử lý hiện tại">
+            <svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg>
+            <span id="model-name">HaUI Agent</span>
+          </div>
+          <span class="topbar-chat-title" id="topbar-chat-title" hidden></span>
         </div>
-        <span class="connection" id="connection" data-state="pending"><span class="connection-dot"></span><span id="connection-label">Đang kết nối</span></span>
+
+        <div class="topbar-right">
+          <span class="connection-pill" id="connection" data-state="pending" role="status" aria-live="polite">
+            <span class="connection-dot" aria-hidden="true"></span>
+            <span id="connection-label">Đang kết nối</span>
+          </span>
+          <button class="icon-btn topbar-library-btn" id="topbar-open-library" type="button" aria-label="Mở kho nguồn" title="Kho nguồn chính thức">
+            <svg class="icon" aria-hidden="true"><use href="#i-books"/></svg>
+          </button>
+          <button class="icon-btn theme-toggle-btn" id="theme-toggle-topbar" type="button" aria-label="Chuyển giao diện Sáng / Tối" title="Chuyển giao diện Sáng / Tối">
+            <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+            <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          </button>
+        </div>
       </header>
 
       <div class="chat-scroll" id="chat-scroll">
-        <div class="chat-content">
+        <div class="chat-container">
+          <!-- EMPTY / WELCOME STATE -->
           <section id="welcome" class="welcome" aria-labelledby="welcome-heading">
             <div class="welcome-hero">
-              <div class="hero-decoration" aria-hidden="true"><div class="hero-orbit"></div><div class="hero-symbol"><svg class="icon"><use href="#i-brand"/></svg></div></div>
-              <div class="hero-content">
-                <span class="hero-kicker"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg> Trợ lý hỏi đáp</span>
-                <h2 id="welcome-heading">Bạn muốn biết gì<br class="hero-break"> về HaUI?</h2>
-                <p>Tra cứu tuyển sinh, ngành học và dịch vụ sinh viên. Mở nguồn trích dẫn để đối chiếu thông tin.</p>
+              <div class="welcome-orb" aria-hidden="true"></div>
+              <div class="welcome-emblem" aria-hidden="true">
+                <svg class="icon"><use href="#i-spark"/></svg>
               </div>
+              <p class="welcome-greeting" id="welcome-greeting">Xin chào</p>
+              <h1 id="welcome-heading" class="welcome-title">
+                Bạn muốn tìm hiểu gì về <span class="text-gradient">HaUI</span>?
+              </h1>
+              <p class="welcome-subtitle">
+                Tra cứu tuyển sinh, điểm chuẩn, chương trình đào tạo, học phí và đời sống sinh viên. Mọi câu trả lời đều kèm trích dẫn nguồn chính thức.
+              </p>
             </div>
-            <div class="examples">
-              <h3>Gợi ý câu hỏi</h3>
+
+            <div class="suggestions-section">
+              <div class="suggestions-header">
+                <span class="suggestions-label">Gợi ý khám phá</span>
+              </div>
               <div class="example-grid" id="example-grid"></div>
             </div>
           </section>
 
+          <!-- CONVERSATION THREAD -->
           <section class="conversation" id="conversation" aria-label="Nội dung cuộc trò chuyện" role="log" aria-live="polite" aria-relevant="additions" hidden></section>
         </div>
       </div>
 
+      <!-- FLOATING SCROLL TO BOTTOM BUTTON -->
+      <button class="scroll-bottom-btn" id="scroll-bottom-btn" type="button" aria-label="Cuộn xuống cuối cuộc trò chuyện" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+      </button>
+
+      <!-- FLOATING COMPOSER -->
       <div class="composer-area">
         <div class="composer-inner">
-          <form id="chat-form" class="composer">
-            <label for="message" class="sr-only">Câu hỏi về Đại học Công nghiệp Hà Nội</label>
-            <textarea id="message" name="message" rows="1" maxlength="1000" placeholder="Nhập câu hỏi về HaUI…" aria-describedby="composer-hint" required></textarea>
-            <button id="send-message" class="send-message" type="submit" aria-label="Gửi câu hỏi" title="Gửi câu hỏi" disabled><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button>
+          <form id="chat-form" class="composer" novalidate>
+            <!-- Attachment previews -->
+            <div class="attachment-strip" id="attachment-strip" hidden></div>
+
+            <div class="composer-input-wrap">
+              <label for="message" class="sr-only">Nhập câu hỏi về Đại học Công nghiệp Hà Nội</label>
+              <textarea id="message" name="message" rows="1" maxlength="1000" placeholder="Hỏi bất cứ điều gì về HaUI…" aria-describedby="composer-hint"></textarea>
+            </div>
+
+            <div class="composer-toolbar">
+              <div class="composer-tools-left">
+                <input type="file" id="file-input" class="sr-only" multiple accept=".txt,.md,.json,.csv,.pdf,.doc,.docx">
+                <input type="file" id="image-input" class="sr-only" multiple accept="image/*">
+
+                <button type="button" class="composer-tool-btn" id="attach-file-btn" aria-label="Đính kèm tệp" title="Đính kèm tệp">
+                  <svg class="icon" aria-hidden="true"><use href="#i-paperclip"/></svg>
+                </button>
+                <button type="button" class="composer-tool-btn" id="attach-image-btn" aria-label="Tải lên hình ảnh" title="Tải lên hình ảnh">
+                  <svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>
+                </button>
+                <button type="button" class="composer-tool-btn" id="voice-input-btn" aria-label="Nhập bằng giọng nói" title="Nhập bằng giọng nói" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>
+                </button>
+              </div>
+
+              <div class="composer-tools-right">
+                <span class="char-count" id="character-count" hidden></span>
+                <button id="send-message" class="send-btn" type="submit" aria-label="Gửi câu hỏi" title="Gửi câu hỏi" disabled>
+                  <svg class="icon icon-send" aria-hidden="true"><use href="#i-send"/></svg>
+                  <svg class="icon icon-stop" aria-hidden="true"><use href="#i-stop"/></svg>
+                </button>
+              </div>
+            </div>
           </form>
-          <div class="composer-caption" id="composer-hint"><span>Enter gửi câu hỏi <span aria-hidden="true">·</span> Shift + Enter xuống dòng</span><span id="character-count" hidden></span></div>
+
+          <div class="composer-footer" id="composer-hint">
+            <span>Enter để gửi · Shift + Enter xuống dòng</span>
+            <span class="composer-disclaimer">Thông tin đối chiếu từ nguồn công khai HaUI</span>
+          </div>
         </div>
       </div>
     </main>
 
-    <dialog class="source-library" id="source-library" aria-labelledby="library-title">
-      <header class="library-header">
-        <span class="library-mark"><svg class="icon" aria-hidden="true"><use href="#i-books"/></svg></span>
-        <div><h2 id="library-title">Kho nguồn</h2><p>Tài liệu tham chiếu của HaUI</p></div>
-        <button id="close-library" type="button" class="icon-button close-library" aria-label="Đóng kho nguồn" title="Đóng kho nguồn" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <!-- SOURCE LIBRARY DRAWER DIALOG -->
+    <dialog class="drawer-dialog" id="source-library" aria-labelledby="library-title">
+      <header class="drawer-header">
+        <span class="drawer-mark">
+          <svg class="icon" aria-hidden="true"><use href="#i-books"/></svg>
+        </span>
+        <div class="drawer-title-group">
+          <h2 id="library-title">Kho nguồn chính thức</h2>
+          <p id="library-subtitle">Tài liệu tham chiếu của HaUI</p>
+        </div>
+        <button id="close-library" type="button" class="icon-btn" aria-label="Đóng kho nguồn" title="Đóng kho nguồn" autofocus>
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
       </header>
-      <div class="library-content" id="library-content"></div>
+      <div class="drawer-search-bar">
+        <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="library-search" type="search" placeholder="Lọc theo tiêu đề hoặc chủ đề…" aria-label="Lọc tài liệu trong kho nguồn" autocomplete="off">
+      </div>
+      <div class="drawer-content" id="library-content"></div>
     </dialog>
+
+    <!-- RENAME CONVERSATION MODAL -->
+    <dialog class="modal-dialog" id="rename-modal" aria-labelledby="rename-title">
+      <form id="rename-form" class="modal-card" method="dialog">
+        <header class="modal-header">
+          <h2 id="rename-title">Đổi tên cuộc trò chuyện</h2>
+          <button type="button" class="icon-btn" id="rename-cancel-x" aria-label="Đóng">
+            <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+        </header>
+        <div class="modal-body">
+          <label for="rename-input" class="modal-label">Tên mới</label>
+          <input id="rename-input" type="text" class="modal-input" maxlength="80" required autocomplete="off">
+        </div>
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="rename-cancel">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- CONTEXT MENU FOR HISTORY ITEMS -->
+    <div class="context-menu" id="history-menu" role="menu" hidden>
+      <button type="button" class="context-menu-item" id="menu-rename" role="menuitem">
+        <svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>
+        <span>Đổi tên</span>
+      </button>
+      <button type="button" class="context-menu-item is-danger" id="menu-delete" role="menuitem">
+        <svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>
+        <span>Xóa cuộc trò chuyện</span>
+      </button>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
   </div>
 </body>
 </html>

@@ -1,0 +1,200 @@
+[
+  {
+    "id": "dev-attr-01",
+    "group": "tuyen_sinh",
+    "style": "tu_nhien",
+    "question": "Ngành ngôn ngữ Nhật có bao nhiêu lớp",
+    "expected_status": "no_evidence",
+    "expected_facts": ["số lớp", "70", "Trường Ngoại ngữ - Du lịch"],
+    "notes": "Lỗi 1 gốc: kho không có số lớp, trả ngắn gọn kèm chỉ tiêu liên quan và đơn vị liên hệ."
+  },
+  {
+    "id": "dev-attr-02",
+    "group": "tuyen_sinh",
+    "style": "tu_nhien",
+    "question": "CNTT HaUI mỗi lớp bao nhiêu sinh viên",
+    "expected_status": "no_evidence",
+    "expected_facts": ["sĩ số"],
+    "notes": "Lỗi 1 biến thể sĩ số."
+  },
+  {
+    "id": "dev-attr-03",
+    "group": "tuyen_sinh",
+    "style": "tu_nhien",
+    "question": "sĩ số lớp ngành kế toán",
+    "expected_status": "no_evidence",
+    "expected_facts": ["sĩ số", "460"],
+    "notes": "Lỗi 1 biến thể sĩ số ngành Kế toán."
+  },
+  {
+    "id": "dev-attr-04",
+    "group": "hoc_vu",
+    "style": "tu_nhien",
+    "question": "ngành cơ khí học buổi sáng hay chiều",
+    "expected_status": "no_evidence",
+    "expected_facts": ["buổi học"],
+    "notes": "Lỗi 1 biến thể ca học/buổi học."
+  },
+  {
+    "id": "dev-attr-05",
+    "group": "tuyen_sinh",
+    "style": "tu_nhien",
+    "question": "giảng viên ngành Ngôn ngữ Anh là ai",
+    "expected_status": "no_evidence",
+    "expected_facts": ["giảng viên", "Trường Ngoại ngữ - Du lịch"],
+    "notes": "Lỗi 1 biến thể giảng viên."
+  },
+  {
+    "id": "dev-attr-06",
+    "group": "hoc_vu",
+    "style": "tu_nhien",
+    "question": "lịch học ngành logistics thế nào",
+    "expected_status": "no_evidence",
+    "expected_facts": ["lịch học", "Trường Kinh tế"],
+    "notes": "Lỗi 1 biến thể lịch học theo ngành."
+  },
+  {
+    "id": "dev-attr-07",
+    "group": "co_so",
+    "style": "tu_nhien",
+    "question": "phòng học ngành điện tử ở đâu",
+    "expected_status": "no_evidence",
+    "expected_facts": ["phòng học"],
+    "notes": "Lỗi 1 biến thể phòng học cụ thể."
+  },
+  {
+    "id": "dev-attr-08",
+    "group": "tuyen_sinh",
+    "style": "khong_dau",
+    "question": "ktpm bao nhieu lop",
+    "expected_status": "no_evidence",
+    "expected_facts": ["số lớp", "240"],
+    "notes": "Lỗi 1 không dấu + viết tắt."
+  },
+  {
+    "id": "dev-attr-09",
+    "group": "tuyen_sinh",
+    "style": "tu_nhien",
+    "question": "Điểm chuẩn ngôn ngữ Nhật 2026",
+    "expected_status": "answered",
+    "expected_facts": ["18,25"],
+    "notes": "Không chặn nhầm điểm chuẩn."
+  },
+  {
+    "id": "dev-attr-10",
+    "group": "tuyen_sinh",
+    "style": "tu_nhien",
+    "question": "Chỉ tiêu ngành CNTT 2026",
+    "expected_status": "answered",
+    "expected_facts": ["300"],
+    "notes": "Không chặn nhầm chỉ tiêu."
+  },
+  {
+    "id": "dev-attr-11",
+    "group": "tuyen_sinh",
+    "style": "tu_nhien",
+    "question": "Ngôn ngữ Nhật xét tổ hợp nào",
+    "expected_status": "answered",
+    "expected_facts": ["D01"],
+    "notes": "Không chặn nhầm tổ hợp."
+  },
+  {
+    "id": "dev-attr-12",
+    "group": "tuyen_sinh",
+    "style": "tu_nhien",
+    "question": "Mã ngành Ngôn ngữ Nhật",
+    "expected_status": "answered",
+    "expected_facts": ["7220209"],
+    "notes": "Không chặn nhầm mã ngành."
+  },
+  {
+    "id": "dev-attr-13",
+    "group": "hoc_phi",
+    "style": "tu_nhien",
+    "question": "Học phí HaUI 2026-2027",
+    "expected_status": "answered",
+    "expected_facts": ["770.000"],
+    "notes": "Không chặn nhầm học phí."
+  },
+  {
+    "id": "dev-attr-14",
+    "group": "tuyen_sinh",
+    "style": "tu_nhien",
+    "question": "Ngôn ngữ Nhật thuộc trường nào",
+    "expected_status": "answered",
+    "expected_facts": ["Trường Ngoại ngữ - Du lịch"],
+    "notes": "Không chặn nhầm đơn vị đào tạo."
+  },
+  {
+    "id": "dev-attr-15",
+    "group": "tuyen_sinh",
+    "style": "tu_nhien",
+    "question": "Thông tin ngành Ngôn ngữ Nhật",
+    "expected_status": "answered",
+    "expected_facts": ["7220209", "70"],
+    "notes": "Câu hỏi chung về ngành vẫn trả lời đầy đủ."
+  },
+  {
+    "id": "dev-gpa-01",
+    "group": "hoc_vu",
+    "style": "sai_chinh_ta",
+    "question": "63 tins GPA à 3.05 cộng thêm 3 tín A thì GPA mới là bao nhiêu",
+    "expected_status": "answered",
+    "expected_facts": ["3,09"],
+    "notes": "Lỗi 2 gốc: (3.05*63 + 4.0*3)/66 = 204.15/66 = 3.09."
+  },
+  {
+    "id": "dev-gpa-02",
+    "group": "hoc_vu",
+    "style": "sai_chinh_ta",
+    "question": "63 tinchi gpa la 3.05 hoc them 3 tin A",
+    "expected_status": "answered",
+    "expected_facts": ["3,09"],
+    "notes": "Biến thể tinchi + không dấu."
+  },
+  {
+    "id": "dev-gpa-03",
+    "group": "hoc_vu",
+    "style": "sai_chinh_ta",
+    "question": "GPA khoảng 3,05 với 63 tcs, thêm 3 tc điểm A thì sao",
+    "expected_status": "answered",
+    "expected_facts": ["3,09"],
+    "notes": "Biến thể khoảng + tcs + tc."
+  },
+  {
+    "id": "dev-gpa-04",
+    "group": "hoc_vu",
+    "style": "tu_nhien",
+    "question": "mình 63 tín gpa tầm 3.05, học thêm 6 tín B+ thì gpa mới",
+    "expected_status": "answered",
+    "expected_facts": ["3,09"],
+    "notes": "(3.05*63 + 3.5*6)/69 = 213.15/69 = 3.09."
+  },
+  {
+    "id": "dev-gpa-05",
+    "group": "hoc_vu",
+    "style": "mo_ho",
+    "question": "GPA 3.05, học thêm 3 tín A thì sao",
+    "expected_status": "clarify",
+    "expected_facts": [],
+    "notes": "Thiếu số tín chỉ hiện tại -> clarify."
+  },
+  {
+    "id": "dev-gpa-06",
+    "group": "hoc_vu",
+    "style": "mo_ho",
+    "question": "63 tín chỉ, thêm 3 tín A",
+    "expected_status": "clarify",
+    "expected_facts": [],
+    "notes": "Thiếu GPA hiện tại -> clarify."
+  },
+  {
+    "id": "dev-gpa-07",
+    "group": "hoc_vu",
+    "style": "mo_ho",
+    "question": "63, 3.05 thêm 3 tín A thì GPA mới là bao nhiêu?",
+    "expected_status": "clarify",
+    "expected_facts": ["63", "3,05"],
+    "notes": "Còn số thừa chưa gán vai trò -> clarify."
+  }
+]

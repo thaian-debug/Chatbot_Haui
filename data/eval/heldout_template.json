@@ -1,0 +1,37 @@
+[
+  {
+    "question": "Điểm chuẩn ngành An toàn thông tin HaUI năm 2026 là bao nhiêu?",
+    "expected_status": "answered",
+    "expected_facts": ["23,70", "7480202"],
+    "asked_by": "sinh_vien_mau",
+    "notes": "Ví dụ tra cứu điểm chuẩn ngành cụ thể năm 2026 trên trang kết quả xét tuyển HaUI."
+  },
+  {
+    "question": "Giá phòng tiêu chuẩn 4 người ở ký túc xá cơ sở 2 HaUI năm học 2026–2027?",
+    "expected_status": "answered",
+    "expected_facts": ["490.000"],
+    "asked_by": "sinh_vien_mau",
+    "notes": "Ví dụ tra cứu giá phòng ký túc xá theo loại phòng và cơ sở (https://ssc.haui.edu.vn)."
+  },
+  {
+    "question": "Học phí năm nay của HaUI khoảng bao nhiêu?",
+    "expected_status": "clarify",
+    "expected_facts": [],
+    "asked_by": "sinh_vien_mau",
+    "notes": "Ví dụ câu hỏi thiếu năm cụ thể nên hệ thống cần hỏi lại."
+  },
+  {
+    "question": "Ký túc xá HaUI có quy định giờ giới nghiêm mấy giờ?",
+    "expected_status": "no_evidence",
+    "expected_facts": [],
+    "asked_by": "sinh_vien_mau",
+    "notes": "Ví dụ thông tin chưa được công bố trong nguồn chính thức."
+  },
+  {
+    "question": "Điểm chuẩn Đại học Bách khoa Hà Nội năm 2026 là bao nhiêu?",
+    "expected_status": "out_of_scope",
+    "expected_facts": [],
+    "asked_by": "sinh_vien_mau",
+    "notes": "Ví dụ câu hỏi về trường khác ngoài phạm vi HaUI."
+  }
+]

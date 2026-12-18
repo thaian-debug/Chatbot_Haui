@@ -1,0 +1,23 @@
+﻿id,group,answer_mode,actual_answer_mode,requested_retrieval,actual_retrieval,question,actual_status,expected_status,passed,failure_reason,validation_passed,fallback_to_extractive,hallucinated_numbers,matched_facts,missing_facts,has_citation,needs_external_review,latency_ms
+dev-attr-01,tuyen_sinh,offline,extractive,lexical,lexical,Ngành ngôn ngữ Nhật có bao nhiêu lớp,no_evidence,no_evidence,PASS,,n/a,n/a,,số lớp | 70 | Trường Ngoại ngữ - Du lịch,,no,no,4.60
+dev-attr-02,tuyen_sinh,offline,extractive,lexical,lexical,CNTT HaUI mỗi lớp bao nhiêu sinh viên,no_evidence,no_evidence,PASS,,n/a,n/a,,sĩ số,,no,no,2.99
+dev-attr-03,tuyen_sinh,offline,extractive,lexical,lexical,sĩ số lớp ngành kế toán,no_evidence,no_evidence,PASS,,n/a,n/a,,sĩ số | 460,,no,no,3.18
+dev-attr-04,hoc_vu,offline,extractive,lexical,lexical,ngành cơ khí học buổi sáng hay chiều,no_evidence,no_evidence,PASS,,n/a,n/a,,buổi học,,no,no,7.12
+dev-attr-05,tuyen_sinh,offline,extractive,lexical,lexical,giảng viên ngành Ngôn ngữ Anh là ai,no_evidence,no_evidence,PASS,,n/a,n/a,,giảng viên | Trường Ngoại ngữ - Du lịch,,no,no,3.01
+dev-attr-06,hoc_vu,offline,extractive,lexical,lexical,lịch học ngành logistics thế nào,no_evidence,no_evidence,PASS,,n/a,n/a,,lịch học | Trường Kinh tế,,no,no,2.82
+dev-attr-07,co_so,offline,extractive,lexical,lexical,phòng học ngành điện tử ở đâu,no_evidence,no_evidence,PASS,,n/a,n/a,,phòng học,,no,no,0.76
+dev-attr-08,tuyen_sinh,offline,extractive,lexical,lexical,ktpm bao nhieu lop,no_evidence,no_evidence,PASS,,n/a,n/a,,số lớp | 240,,no,no,3.02
+dev-attr-09,tuyen_sinh,offline,extractive,lexical,lexical,Điểm chuẩn ngôn ngữ Nhật 2026,answered,answered,PASS,,n/a,n/a,,"18,25",,yes,no,4.03
+dev-attr-10,tuyen_sinh,offline,extractive,lexical,lexical,Chỉ tiêu ngành CNTT 2026,answered,answered,PASS,,n/a,n/a,,300,,yes,no,3.76
+dev-attr-11,tuyen_sinh,offline,extractive,lexical,lexical,Ngôn ngữ Nhật xét tổ hợp nào,answered,answered,PASS,,n/a,n/a,,D01,,yes,no,5.70
+dev-attr-12,tuyen_sinh,offline,extractive,lexical,lexical,Mã ngành Ngôn ngữ Nhật,answered,answered,PASS,,n/a,n/a,,7220209,,yes,no,2.60
+dev-attr-13,hoc_phi,offline,extractive,lexical,lexical,Học phí HaUI 2026-2027,answered,answered,PASS,,n/a,n/a,,770.000,,yes,no,1.44
+dev-attr-14,tuyen_sinh,offline,extractive,lexical,lexical,Ngôn ngữ Nhật thuộc trường nào,answered,answered,PASS,,n/a,n/a,,Trường Ngoại ngữ - Du lịch,,yes,no,3.35
+dev-attr-15,tuyen_sinh,offline,extractive,lexical,lexical,Thông tin ngành Ngôn ngữ Nhật,answered,answered,PASS,,n/a,n/a,,7220209 | 70,,yes,no,3.31
+dev-gpa-01,hoc_vu,offline,extractive,lexical,lexical,63 tins GPA à 3.05 cộng thêm 3 tín A thì GPA mới là bao nhiêu,answered,answered,PASS,,n/a,n/a,,"3,09",,yes,no,0.29
+dev-gpa-02,hoc_vu,offline,extractive,lexical,lexical,63 tinchi gpa la 3.05 hoc them 3 tin A,answered,answered,PASS,,n/a,n/a,,"3,09",,yes,no,0.16
+dev-gpa-03,hoc_vu,offline,extractive,lexical,lexical,"GPA khoảng 3,05 với 63 tcs, thêm 3 tc điểm A thì sao",answered,answered,PASS,,n/a,n/a,,"3,09",,yes,no,0.17
+dev-gpa-04,hoc_vu,offline,extractive,lexical,lexical,"mình 63 tín gpa tầm 3.05, học thêm 6 tín B+ thì gpa mới",answered,answered,PASS,,n/a,n/a,,"3,09",,yes,no,0.18
+dev-gpa-05,hoc_vu,offline,extractive,lexical,lexical,"GPA 3.05, học thêm 3 tín A thì sao",clarify,clarify,PASS,,n/a,n/a,,,,no,no,0.10
+dev-gpa-06,hoc_vu,offline,extractive,lexical,lexical,"63 tín chỉ, thêm 3 tín A",clarify,clarify,PASS,,n/a,n/a,,,,no,no,0.08
+dev-gpa-07,hoc_vu,offline,extractive,lexical,lexical,"63, 3.05 thêm 3 tín A thì GPA mới là bao nhiêu?",clarify,clarify,PASS,,n/a,n/a,,"63 | 3,05",,no,no,0.12

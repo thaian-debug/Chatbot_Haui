@@ -1,6 +1,12 @@
 __pycache__/
+*.pyc
 *.py[cod]
 .venv/
 .env
+.env.*
+!.env.example
 .local-tools/
-HaUI-Agent.zip
+*.zip
+data/raw/
+data/embeddings.json
+data/feedback.jsonl
