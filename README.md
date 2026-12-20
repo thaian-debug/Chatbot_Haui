@@ -1,6 +1,6 @@
 # HaUI Agent | Chatbot hỏi đáp thông tin Đại học Công nghiệp Hà Nội
 
-**HaUI Agent** là sản phẩm của đề tài nghiên cứu khoa học sinh viên năm học 2025–2026. Chatbot tiếng Việt kết hợp tác tử điều phối (*Router Agent*) và RAG (*Retrieval-Augmented Generation*) để hỗ trợ thí sinh, sinh viên tra cứu thông tin công khai về Trường Đại học Công nghiệp Hà Nội (HaUI).
+**HaUI Agent** là sản phẩm của đề tài trí tuệ nhân tạo . Chatbot tiếng Việt kết hợp tác tử điều phối (*Router Agent*) và RAG (*Retrieval-Augmented Generation*) để hỗ trợ thí sinh, sinh viên tra cứu thông tin công khai về Trường Đại học Công nghiệp Hà Nội (HaUI).
 
 Mỗi câu trả lời có căn cứ đều đi kèm trích dẫn nguồn chính thức (`haui.edu.vn`) để đối chiếu, hiển thị ngày cập nhật dữ liệu với thông tin điểm chuẩn và học phí, cùng **Kho nguồn** liệt kê toàn bộ tài liệu đã dùng để xây dựng kho tri thức.
 
